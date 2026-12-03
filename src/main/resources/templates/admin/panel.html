@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Panel de administración')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <h1 class="h2 mb-4">Panel de administración</h1>
+    <div th:replace="~{general/fragmentos :: mensajes}"></div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 text-center tarjeta-funcion">
+                <div class="card-body p-4">
+                    <i class="fa-solid fa-film fa-2x text-warning mb-3"></i>
+                    <h2 class="h5">Películas</h2>
+                    <p class="display-6 mb-3" th:text="${totalPeliculas}">0</p>
+                    <a class="btn btn-outline-dark" th:href="@{/admin/peliculas}">Administrar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 text-center tarjeta-funcion">
+                <div class="card-body p-4">
+                    <i class="fa-solid fa-calendar-days fa-2x text-warning mb-3"></i>
+                    <h2 class="h5">Funciones</h2>
+                    <p class="display-6 mb-3" th:text="${totalFunciones}">0</p>
+                    <a class="btn btn-outline-dark" th:href="@{/admin/funciones}">Administrar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 text-center tarjeta-funcion">
+                <div class="card-body p-4">
+                    <i class="fa-solid fa-users fa-2x text-warning mb-3"></i>
+                    <h2 class="h5">Usuarios</h2>
+                    <p class="display-6 mb-3" th:text="${totalUsuarios}">0</p>
+                    <a class="btn btn-outline-dark" th:href="@{/admin/usuarios}">Administrar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

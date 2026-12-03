@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Detalle de la reserva')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="h2 mb-4">Detalle de la reserva</h1>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h4" th:text="${reserva.funcion.pelicula.titulo}">Película</h2>
+                    <span class="badge mb-3"
+                          th:classappend="${reserva.estado == 'CONFIRMADA'} ? 'text-bg-success' : 'text-bg-secondary'"
+                          th:text="${reserva.estado}">ESTADO</span>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Reserva N.º</dt>
+                        <dd class="col-sm-8" th:text="${reserva.id}">1</dd>
+                        <dt class="col-sm-4">Función</dt>
+                        <dd class="col-sm-8"
+                            th:text="${#temporals.format(reserva.funcion.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</dd>
+                        <dt class="col-sm-4">Sala</dt>
+                        <dd class="col-sm-8" th:text="${reserva.funcion.sala}">Sala</dd>
+                        <dt class="col-sm-4">Entradas</dt>
+                        <dd class="col-sm-8" th:text="${reserva.cantidad}">1</dd>
+                        <dt class="col-sm-4">Total</dt>
+                        <dd class="col-sm-8">₡<span
+                                th:text="${#numbers.formatDecimal(reserva.total, 1, 'WHITESPACE', 0, 'POINT')}">0</span></dd>
+                        <dt class="col-sm-4">Reservada el</dt>
+                        <dd class="col-sm-8"
+                            th:text="${#temporals.format(reserva.fechaCreacion, 'dd/MM/yyyy HH:mm')}">fecha</dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white d-flex gap-2">
+                    <a class="btn btn-outline-secondary" th:href="@{/reservas}">Volver</a>
+                    <form th:if="${reserva.cancelable}" th:action="@{/reservas/{id}/cancelar(id=${reserva.id})}"
+                          method="post" onsubmit="return confirm('¿Desea cancelar esta reserva?');">
+                        <button type="submit" class="btn btn-outline-danger">Cancelar reserva</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

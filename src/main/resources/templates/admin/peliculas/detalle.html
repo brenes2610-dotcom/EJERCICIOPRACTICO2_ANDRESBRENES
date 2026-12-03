@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Detalle de película')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="h2 mb-4">Detalle de la película</h1>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h4" th:text="${pelicula.titulo}">Título</h2>
+                    <span class="badge mb-3"
+                          th:classappend="${pelicula.activa} ? 'text-bg-success' : 'text-bg-secondary'"
+                          th:text="${pelicula.activa} ? 'Activa' : 'Inactiva'">Estado</span>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Género</dt>
+                        <dd class="col-sm-8" th:text="${pelicula.genero}">Género</dd>
+                        <dt class="col-sm-4">Duración</dt>
+                        <dd class="col-sm-8" th:text="${pelicula.duracionMin} + ' minutos'">100 minutos</dd>
+                        <dt class="col-sm-4">Sinopsis</dt>
+                        <dd class="col-sm-8" th:text="${pelicula.sinopsis}">Sinopsis</dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white d-flex gap-2">
+                    <a class="btn btn-outline-secondary" th:href="@{/admin/peliculas}">Volver</a>
+                    <a class="btn btn-outline-primary"
+                       th:href="@{/admin/peliculas/{id}/editar(id=${pelicula.id})}">Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

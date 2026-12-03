@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Función')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="h2 mb-4" th:text="${funcion.id == null} ? 'Nueva función' : 'Editar función'">Función</h1>
+            <div th:replace="~{general/fragmentos :: mensajes}"></div>
+
+            <form th:action="@{/admin/funciones/guardar}" th:object="${funcion}" method="post"
+                  novalidate class="card shadow-sm">
+                <div class="card-body p-4">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="mb-3">
+                        <label for="pelicula" class="form-label">Película</label>
+                        <select id="pelicula" class="form-select" th:field="*{pelicula.id}"
+                                th:errorclass="is-invalid">
+                            <option value="">-- Seleccione una película --</option>
+                            <option th:each="p : ${peliculas}" th:value="${p.id}" th:text="${p.titulo}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{pelicula}"></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="sala" class="form-label">Sala</label>
+                            <input type="text" id="sala" class="form-control" th:field="*{sala}"
+                                   th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{sala}"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="fechaHora" class="form-label">Fecha y hora</label>
+                            <input type="datetime-local" id="fechaHora" class="form-control"
+                                   th:field="*{fechaHora}" th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{fechaHora}"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="precio" class="form-label">Precio (₡)</label>
+                            <input type="number" id="precio" step="0.01" min="0" class="form-control"
+                                   th:field="*{precio}" th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{precio}"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="capacidad" class="form-label">Capacidad</label>
+                            <input type="number" id="capacidad" min="1" class="form-control"
+                                   th:field="*{capacidad}" th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{capacidad}"></div>
+                            <div class="form-text">No puede ser menor que las entradas ya reservadas.</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">Guardar</button>
+                        <a class="btn btn-outline-secondary" th:href="@{/admin/funciones}">Cancelar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>
