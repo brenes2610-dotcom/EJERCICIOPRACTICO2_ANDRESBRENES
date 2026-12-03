@@ -20,6 +20,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface FuncionRepository extends JpaRepository<Funcion, Long>{
     List<Funcion> findAllByOrderByFechaHoraDesc();
+        boolean existsBySalaAndFechaHora(String sala, LocalDateTime fechaHora);
+
+        boolean existsBySalaAndFechaHoraAndIdNot(String sala, LocalDateTime fechaHora, Long id);
 
     // Cartelera pública: funciones futuras y activas de películas activas, con filtros.
     @Query("""
