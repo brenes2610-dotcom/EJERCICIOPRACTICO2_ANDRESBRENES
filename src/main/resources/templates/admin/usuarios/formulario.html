@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Usuario')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <h1 class="h2 mb-4" th:text="${usuarioForm.id == null} ? 'Nuevo usuario' : 'Editar usuario'">Usuario</h1>
+            <div th:replace="~{general/fragmentos :: mensajes}"></div>
+
+            <form th:action="@{/admin/usuarios/guardar}" th:object="${usuarioForm}" method="post"
+                  novalidate class="card shadow-sm">
+                <div class="card-body p-4">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" id="nombre" class="form-control" th:field="*{nombre}"
+                               th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input type="email" id="email" class="form-control" th:field="*{email}"
+                               th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{email}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="rolId" class="form-label">Rol</label>
+                        <select id="rolId" class="form-select" th:field="*{rolId}" th:errorclass="is-invalid">
+                            <option value="">-- Seleccione un rol --</option>
+                            <option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"></option>
+                        </select>
+                        <div class="invalid-feedback" th:errors="*{rolId}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="clave" class="form-label">Contraseña</label>
+                        <input type="password" id="clave" class="form-control" th:field="*{clave}"
+                               th:errorclass="is-invalid" autocomplete="new-password">
+                        <div class="invalid-feedback" th:errors="*{clave}"></div>
+                        <div class="form-text" th:if="${usuarioForm.id == null}">Mínimo 8 caracteres.</div>
+                        <div class="form-text" th:unless="${usuarioForm.id == null}">
+                            Déjela vacía para conservar la contraseña actual.
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">Guardar</button>
+                        <a class="btn btn-outline-secondary" th:href="@{/admin/usuarios}">Cancelar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>
