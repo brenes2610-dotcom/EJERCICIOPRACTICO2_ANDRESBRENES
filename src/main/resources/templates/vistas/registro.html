@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Registro')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="h3 text-center mb-4">Crear cuenta</h1>
+                    <div th:replace="~{general/fragmentos :: mensajes}"></div>
+
+                    <form th:action="@{/registro}" th:object="${registroForm}" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre completo</label>
+                            <input type="text" id="nombre" class="form-control" th:field="*{nombre}"
+                                   th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" id="email" class="form-control" th:field="*{email}"
+                                   th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{email}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="clave" class="form-label">Contraseña</label>
+                            <input type="password" id="clave" class="form-control" th:field="*{clave}"
+                                   th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{clave}"></div>
+                            <div class="form-text">Mínimo 8 caracteres.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmarClave" class="form-label">Confirmar contraseña</label>
+                            <input type="password" id="confirmarClave" class="form-control"
+                                   th:field="*{confirmarClave}" th:errorclass="is-invalid">
+                            <div class="invalid-feedback" th:errors="*{confirmarClave}"></div>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Registrarme</button>
+                    </form>
+
+                    <p class="text-center mt-3 mb-0">
+                        ¿Ya tiene cuenta? <a th:href="@{/login}">Inicie sesión</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

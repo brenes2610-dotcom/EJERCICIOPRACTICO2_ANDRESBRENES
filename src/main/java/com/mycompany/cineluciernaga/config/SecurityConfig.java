@@ -51,8 +51,11 @@ public class SecurityConfig {
                         .requestMatchers(URLS_USUARIO).hasRole("USUARIO")
                         .requestMatchers(URLS_ADMIN).hasRole("ADMIN")
                         .anyRequest().authenticated())
-                .formLogin(formulario -> formulario
+               .formLogin(formulario -> formulario
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
                         .successHandler(redireccionPorRol)
+                        .failureUrl("/login?error")
                         .permitAll())
                 .logout(salida -> salida
                         .logoutUrl("/logout")

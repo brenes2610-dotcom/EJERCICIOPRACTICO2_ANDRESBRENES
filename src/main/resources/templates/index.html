@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: cabecera('Inicio')}"></head>
+<body>
+<header th:replace="~{general/fragmentos :: encabezado}"></header>
+
+<main class="container py-4">
+    <div th:replace="~{general/fragmentos :: mensajes}"></div>
+
+    <section class="hero p-5 mb-5 text-center">
+        <h1 class="display-5 fw-bold">Bienvenido al Cine Luciérnaga</h1>
+        <p class="lead mb-4">Consulte la cartelera, reserve sus entradas en línea y disfrute la función.</p>
+        <a class="btn btn-warning btn-lg" th:href="@{/cartelera}">
+            <i class="fa-solid fa-ticket me-2"></i>Ver cartelera
+        </a>
+    </section>
+
+    <section class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <div class="ratio ratio-16x9 shadow rounded overflow-hidden">
+                <iframe src="https://www.youtube-nocookie.com/embed/YE7VzlLtp-4"
+                        title="Tráiler destacado" allowfullscreen
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </div>
+            <small class="text-muted">Big Buck Bunny &copy; Blender Foundation, licencia CC BY.</small>
+        </div>
+        <div class="col-lg-5">
+            <h2 class="h3">Tráiler destacado</h2>
+            <p>Vea un adelanto y elija su función. Reservar es fácil:</p>
+            <ul class="list-unstyled">
+                <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Regístrese gratis.</li>
+                <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Elija su función y la cantidad de entradas.</li>
+                <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Cancele desde "Mis reservas" antes de que empiece la función.</li>
+            </ul>
+            <a class="btn btn-outline-dark" th:href="@{/contacto}">Escríbanos</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{general/fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:fragment="cabecera(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Cine Luciérnaga'">Cine Luciérnaga</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/font-awesome/css/all.min.css}">
+    <style>
+        body { min-height: 100vh; display: flex; flex-direction: column; background-color: #f4f1ea; }
+        main { flex: 1; }
+        .hero { background: linear-gradient(135deg, #1b1b2f 0%, #3a2e5c 100%); color: #fff; border-radius: .75rem; }
+        .tarjeta-funcion { transition: transform .2s, box-shadow .2s; }
+        .tarjeta-funcion:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .2); }
+        footer { background-color: #1b1b2f; color: #cfcfe0; }
+    </style>
+</head>
+
+<body>
+
+<header th:fragment="encabezado">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">
+                <i class="fa-solid fa-film text-warning me-2"></i>Cine Luciérnaga
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+                    aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cartelera}">Cartelera</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contacto}">Contacto</a></li>
+                    <li class="nav-item" sec:authorize="hasRole('USUARIO')">
+                        <a class="nav-link" th:href="@{/reservas}">Mis reservas</a>
+                    </li>
+                    <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
+                        <a class="nav-link dropdown-toggle" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">Administración</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/admin}">Panel</a></li>
+                            <li><a class="dropdown-item" th:href="@{/admin/peliculas}">Películas</a></li>
+                            <li><a class="dropdown-item" th:href="@{/admin/funciones}">Funciones</a></li>
+                            <li><a class="dropdown-item" th:href="@{/admin/usuarios}">Usuarios</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav align-items-lg-center" sec:authorize="!isAuthenticated()">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/login}">Ingresar</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-warning btn-sm ms-lg-2" th:href="@{/registro}">Registrarse</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav align-items-lg-center" sec:authorize="isAuthenticated()">
+                    <li class="nav-item">
+                        <span class="navbar-text me-lg-3">
+                            <i class="fa-regular fa-user me-1"></i><span sec:authentication="name"></span>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <form th:action="@{/logout}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-warning btn-sm">Salir</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div th:fragment="mensajes">
+    <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${mensajeExito}">
+        <span th:text="${mensajeExito}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${mensajeError}">
+        <span th:text="${mensajeError}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+</div>
+
+<footer th:fragment="pie" class="py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <span>
+            <i class="fa-solid fa-film text-warning me-1"></i>Cine Luciérnaga &copy;
+            <span th:text="${#temporals.year(#temporals.createNow())}">2026</span>
+        </span>
+        <span>
+            <a class="text-decoration-none text-light me-3" th:href="@{/cartelera}">Cartelera</a>
+            <a class="text-decoration-none text-light" th:href="@{/contacto}">Contacto</a>
+        </span>
+    </div>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</footer>
+
+</body>
+</html>
